@@ -1,0 +1,33 @@
+#include "ppm.hpp"
+#include <ios>
+
+void write_ppm(std::string destination , const Image& image  ){
+
+    std::ofstream file (destination , std::ios::binary);
+    if( !file){
+        std::cerr <<"failed to open file\n";
+        return;
+    }
+    file <<"P6\n";
+    file << image.width<<" "<< image.height<<"\n";
+    file <<"255\n";
+   /*
+    * the above is for ascii writing  not binary writing  for binary writing we need to explicitely
+    * call .write method
+    */
+
+   /*
+    * loop unrolling do i even nrrd it wont the compiler handel it ?
+    */
+   for( int i = 0 ;i < image.pixels.size() ; i++ ){
+
+        file.write(reinterpret_cast<const char *>(&image.pixels[i].r), 1);
+        file.write(reinterpret_cast<const char *>(&image.pixels[i].g), 1);
+        file.write(reinterpret_cast<const char *>(&image.pixels[i].b), 1);
+
+   }
+
+
+   file.close();
+
+}

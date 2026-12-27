@@ -1,6 +1,7 @@
-#include <iostream>
-#include <vector>
+#pragma once
+
 #include <cstdint>
+#include <vector>
 
 /*
  * i am using long for height and width  for now becasue i dnt know the mapping of bytes to pixels let see what i can do

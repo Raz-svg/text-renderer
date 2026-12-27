@@ -1,6 +1,8 @@
 #include "framebuffer.hpp"
 
-int main(int argc, char* argv[]) {
+#include <iostream>
+
+int main() {
 
     std::cout<<sizeof(Image)<<"\n";
     /*

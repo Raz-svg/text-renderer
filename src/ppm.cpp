@@ -1,7 +1,10 @@
 #include "ppm.hpp"
-#include <ios>
 
-void write_ppm(std::string destination , const Image& image  ){
+#include <cstddef>
+#include <fstream>
+#include <iostream>
+
+void write_ppm(const std::string& destination, const Image& image) {
 
     std::ofstream file (destination , std::ios::binary);
     if( !file){
@@ -19,7 +22,7 @@ void write_ppm(std::string destination , const Image& image  ){
    /*
     * loop unrolling do i even nrrd it wont the compiler handel it ?
     */
-   for( int i = 0 ;i < image.pixels.size() ; i++ ){
+   for (std::size_t i = 0; i < image.pixels.size(); ++i) {
 
         file.write(reinterpret_cast<const char *>(&image.pixels[i].r), 1);
         file.write(reinterpret_cast<const char *>(&image.pixels[i].g), 1);

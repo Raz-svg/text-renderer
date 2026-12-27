@@ -5,7 +5,12 @@
 /*
  * i am using long for height and width  for now becasue i dnt know the mapping of bytes to pixels let see what i can do
  */
-
+/*
+ * gemortry : describes what to draw
+ * rasterization : determines whoch pixel a shape covers
+ * clipping : restricts  drawing to a permitted region
+ * framebuffer : stores the resulting pixel colors
+ */
 /*
  * here also no padding  each is 1 byte with alignment of 1 byte each  so 4 bytes total storage
  */
@@ -78,8 +83,8 @@ int main(int argc, char* argv[]) {
     std::cin>>w>>h;
     Image image = Image(w, h);
 
-    set_background(image, 255, 255, 255, 1);
+    set_background(image, 255, 255, 255, 255);
 
-    change_color(image, 200, 400,0, 0, 0, 1);
+    change_color(image, 200, 400,0, 0, 0, 255);
 
 }

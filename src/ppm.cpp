@@ -20,7 +20,7 @@ void write_ppm(const std::string& destination, const Image& image) {
     */
 
    /*
-    * loop unrolling do i even nrrd it wont the compiler handel it ?
+    * well writes is for byte stream and  << operator is for file input
     */
    for (std::size_t i = 0; i < image.pixels.size(); ++i) {
 
@@ -29,7 +29,6 @@ void write_ppm(const std::string& destination, const Image& image) {
         file.write(reinterpret_cast<const char *>(&image.pixels[i].b), 1);
 
    }
-
 
    file.close();
 

@@ -1,4 +1,6 @@
 #include "framebuffer.hpp"
+#include "ppm.hpp"
+#include "shapes.hpp"
 
 #include <iostream>
 
@@ -14,8 +16,10 @@ int main() {
     std::cin>>w>>h;
     Image image = Image(w, h);
 
-    set_background(image, 255, 255, 255, 255);
+    set_background(image, 0, 0, 0, 255);
 
-    change_color(image, 200, 400,0, 0, 0, 255);
+    rectangle(Rectangle(-20, 100, 50, 700), image);
+
+    write_ppm("image.ppm", image);
 
 }

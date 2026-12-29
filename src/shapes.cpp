@@ -28,7 +28,17 @@ void rectangle(const Rectangle& rect, Image& image, Pixel color) {
         }
     }
 }
-
+/*
+ * i could also us ea  rasterization first approach like starting from the starting end point  in the frame buffer  and check if the ideal line or which frame buffer index intersects with
+ * the ideal line and color that  , lets see how feasible that it
+ *
+ * the below implementation gives into floating point error : while reversing direction  will have to handle it :
+ * Calculate each coordinate directly from the starting point and iteration number instead of repeatedly adding increments. : ?
+ * Use higher-precision floating-point types.: ez
+ * Always traverse the line in a consistent direction. : ez
+ * Use fixed-point arithmetic.: ?
+ * Use integer error accumulation.: ?
+ */
 void line(const Line &line, Image &image , Pixel color){
 
     const int delta_x = line.endpt2.x - line.endpt1.x;

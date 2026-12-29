@@ -16,9 +16,13 @@ int main() {
     std::cin>>w>>h;
     Image image = Image(w, h);
 
-    set_background(image, 0, 0, 0, 255);
+ //   set_background(image, 0, 0, 0, 255);
 
-    rectangle(Rectangle(-20, 100, 50, 700), image);
+//    rectangle(Rectangle(-20, 100, 50, 700), image);
+
+
+    line(Line(100, 0, 200, 600), image, {255, 0, 0, 255});
+    line(Line(200, 600, 100, 0), image, {0, 255, 0, 255});
 
     write_ppm("image.ppm", image);
 

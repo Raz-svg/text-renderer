@@ -13,6 +13,9 @@ void set_background(Image &image , uint8_t r , uint8_t g , uint8_t b , uint8_t a
     }
 
 }
+/*
+ * should i pass pixel struct insted of  individual r gba values ?
+ */
 
 void change_color(Image &image , long x , long y ,uint8_t r , uint8_t g , uint8_t b , uint8_t a){
 

@@ -1,6 +1,11 @@
 #include "shapes.hpp"
+#include "framebuffer.hpp"
 
 #include <algorithm>
+#include <cmath>
+/*
+ * this function creates a rectangle  by findign the intersecting area  or coordinates  and calcualting the bounds
+ */
 
 void rectangle(const Rectangle& rect, Image& image, Pixel color) {
     const auto [x0, x1] = std::minmax(rect.corner1.x, rect.corner2.x);
@@ -18,7 +23,38 @@ void rectangle(const Rectangle& rect, Image& image, Pixel color) {
 
     for (long y = top; y < bottom; ++y) {
         for (long x = left; x < right; ++x) {
+
             image.pixels[y * image.width + x] = color;
         }
     }
+}
+
+void line(const Line &line, Image &image , Pixel color){
+
+    const int delta_x = line.endpt2.x - line.endpt1.x;
+    const int delta_y = line.endpt2.y - line.endpt1.y;
+
+    const double steps = std::max( std::abs(delta_x) ,std::abs(delta_y));
+
+    if (steps == 0) {
+        change_color(image, line.endpt1.x, line.endpt1.y, color.r, color.g, color.b, color.a);
+        return;
+    }
+
+    const double step_x  = static_cast<double>(delta_x)/steps;
+    const double step_y  = static_cast<double>(delta_y)/steps;
+
+    double current_x = line.endpt1.x ;
+    double current_y = line.endpt1.y ;
+
+    for( int i = 0 ; i <= steps ;i++){
+        /*
+         * lround does  rounding off half way vaoues are rounder away from 0  return long
+         */
+        change_color(image, std::lround(current_x), std::lround(current_y),color.r, color.g, color.b, color.a);
+
+        current_x = current_x + step_x;
+        current_y = current_y + step_y;
+    }
+
 }
